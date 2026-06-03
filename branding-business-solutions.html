@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Branding Business Solutions – Digital Transformation Agency, Dharmapuri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #05102b;
+    --navy-mid: #0a1e4a;
+    --navy-light: #0f2760;
+    --cyan: #00d4ff;
+    --cyan-dim: #00a8cc;
+    --cyan-glow: rgba(0,212,255,0.15);
+    --white: #f8faff;
+    --white-dim: rgba(248,250,255,0.7);
+    --white-faint: rgba(248,250,255,0.12);
+    --border: rgba(0,212,255,0.18);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 6%; 
+    background: rgba(5,16,43,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: padding var(--transition);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--white-dim); text-decoration: none; text-transform: uppercase;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    padding: 0.55rem 1.4rem;
+    background: var(--cyan); color: var(--navy);
+    font-family: var(--font-display); font-weight: 700; font-size: 0.85rem;
+    border: none; border-radius: 50px; cursor: pointer;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+    box-shadow: 0 0 0 0 var(--cyan);
+  }
+  .nav-cta:hover {
+    background: #fff; box-shadow: 0 0 24px rgba(0,212,255,0.45);
+    transform: translateY(-1px);
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 6% 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; width: 100%; max-width: 1280px; margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--white-faint); border: 1px solid var(--border);
+    border-radius: 50px; padding: 0.35rem 1rem;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cyan); animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+    font-weight: 800; line-height: 1.08; letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+  }
+  .hero-headline .accent { color: var(--cyan); }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.75;
+    color: var(--white-dim); max-width: 500px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.85rem 2.2rem;
+    background: var(--cyan); color: var(--navy);
+    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+    border: none; border-radius: 50px; cursor: pointer; text-decoration: none;
+    transition: box-shadow var(--transition), transform var(--transition);
+    box-shadow: 0 0 0 0 var(--cyan-glow);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 32px rgba(0,212,255,0.45); transform: translateY(-2px);
+  }
+  .btn-secondary {
+    padding: 0.85rem 2.2rem;
+    background: transparent; color: var(--white);
+    font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+    border: 1.5px solid var(--border); border-radius: 50px; cursor: pointer;
+    text-decoration: none;
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+  }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-glow); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-num {
+    font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+    color: var(--cyan); line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--white-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ── HERO SVG GRAPHIC ── */
+  .hero-visual {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-svg-wrap {
+    width: 100%; max-width: 520px;
+    animation: floatY 6s ease-in-out infinite;
+  }
+  @keyframes floatY {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+  .orb-glow {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; z-index: 0;
+  }
+  .orb-1 { width: 400px; height: 400px; background: rgba(0,212,255,0.08); top: -10%; right: -5%; }
+  .orb-2 { width: 300px; height: 300px; background: rgba(10,30,74,0.6); bottom: 5%; left: -10%; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 6%; }
+  .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 0.9rem;
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    font-size: 1rem; font-weight: 300; line-height: 1.75;
+    color: var(--white-dim); max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy-mid); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-visual {
+    background: var(--white-faint); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 1.4rem;
+  }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .about-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--cyan-glow); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1.25rem;
+  }
+  .about-feature-text h4 {
+    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+  .about-feature-text p { font-size: 0.85rem; color: var(--white-dim); line-height: 1.6; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--navy); }
+  .services-header { text-align: center; margin-bottom: 3.5rem; }
+  .services-header .section-sub { margin: 0 auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--navy-mid); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2rem;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity: 0; transition: opacity var(--transition);
+  }
+  .service-card:hover {
+    border-color: rgba(0,212,255,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,212,255,0.1);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 54px; height: 54px; border-radius: 14px;
+    background: var(--cyan-glow); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.4rem;
+  }
+  .service-card h3 {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+    margin-bottom: 0.7rem; letter-spacing: -0.02em;
+  }
+  .service-card p { font-size: 0.875rem; color: var(--white-dim); line-height: 1.7; }
+  .service-tag {
+    display: inline-block; margin-top: 1.2rem;
+    font-size: 0.73rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--cyan);
+    padding: 0.25rem 0.75rem; background: var(--cyan-glow);
+    border-radius: 50px; border: 1px solid var(--border);
+  }
+
+  /* ── WHY US ── */
+  #why { background: var(--navy-mid); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-top: 3rem;
+  }
+  .why-item {
+    background: var(--navy); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.75rem;
+    text-align: center;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .why-item:hover { border-color: rgba(0,212,255,0.4); transform: translateY(-4px); }
+  .why-num {
+    font-family: var(--font-display); font-size: 2.8rem; font-weight: 800;
+    color: var(--cyan); line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .why-item p { font-size: 0.85rem; color: var(--white-dim); line-height: 1.55; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .contact-form {
+    background: var(--navy-mid); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2.5rem;
+  }
+  .form-group { margin-bottom: 1.3rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--white-dim); margin-bottom: 0.5rem; }
+  input, select, textarea {
+    width: 100%; padding: 0.8rem 1rem;
+    background: var(--navy); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); color: var(--white);
+    font-family: var(--font-body); font-size: 0.9rem;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(248,250,255,0.35); }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+  select { cursor: pointer; }
+  textarea { resize: vertical; min-height: 110px; }
+  .btn-submit {
+    width: 100%; padding: 0.95rem;
+    background: var(--cyan); color: var(--navy);
+    font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+    border: none; border-radius: 50px; cursor: pointer;
+    transition: box-shadow var(--transition), transform var(--transition);
+    letter-spacing: 0.02em;
+  }
+  .btn-submit:hover {
+    box-shadow: 0 8px 32px rgba(0,212,255,0.45); transform: translateY(-2px);
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-detail {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .contact-detail-icon {
+    width: 46px; height: 46px; border-radius: 11px;
+    background: var(--cyan-glow); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-detail-text h4 {
+    font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+    margin-bottom: 0.3rem; color: var(--cyan);
+  }
+  .contact-detail-text p, .contact-detail-text a {
+    font-size: 0.9rem; color: var(--white-dim); line-height: 1.6;
+    text-decoration: none;
+  }
+  .contact-detail-text a:hover { color: var(--cyan); }
+
+  .map-embed {
+    margin-top: 0.5rem; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .map-embed iframe { display: block; width: 100%; height: 240px; border: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-mid); border-top: 1px solid var(--border);
+    padding: 3.5rem 6% 2rem;
+  }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.25rem; display: inline-block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.875rem; color: var(--white-dim); line-height: 1.7; max-width: 340px; }
+  .footer-col h5 {
+    font-family: var(--font-display); font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col a { font-size: 0.875rem; color: var(--white-dim); text-decoration: none; transition: color var(--transition); }
+  .footer-col a:hover { color: var(--cyan); }
+  .social-icons { display: flex; gap: 0.75rem; margin-top: 1rem; }
+  .social-icon {
+    width: 38px; height: 38px; border-radius: 9px;
+    background: var(--white-faint); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; color: var(--white-dim); text-decoration: none;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+  }
+  .social-icon:hover { background: var(--cyan-glow); border-color: var(--cyan); color: var(--cyan); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: var(--white-dim); }
+  .footer-bottom .footer-nav { display: flex; gap: 1.5rem; }
+
+  /* ── BG GRID ── */
+  .bg-grid {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* ── DIVIDER ── */
+  .divider-line {
+    width: 50px; height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+    margin-bottom: 2rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { order: -1; }
+    .hero-sub { margin: 0 auto 2.5rem; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 5%; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column; gap: 1.2rem;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy-mid); align-items: center; justify-content: center;
+      z-index: 99; font-size: 1.2rem;
+    }
+    .nav-links.open + .nav-cta { display: none; }
+    section { padding: 4.5rem 5%; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .hero-headline { font-size: 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── FADE IN ANIMATION ── */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+  .fade-up:nth-child(5) { transition-delay: 0.4s; }
+
+  /* select option color fix */
+  select option { background: var(--navy-mid); color: var(--white); }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">BBS<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+  <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb-glow orb-1"></div>
+  <div class="orb-glow orb-2"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">Dharmapuri's Digital Growth Partner</div>
+      <h1 class="hero-headline">
+        Transform Your Brand.<br>
+        <span class="accent">Scale Your</span> Business.
+      </h1>
+      <p class="hero-sub">Innovative web development, result-driven digital marketing, and cutting-edge communication tools tailored to grow your business — locally and nationally.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get a Free Quote</a>
+        <a href="#services" class="btn-secondary">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">9+</span>
+          <span class="stat-label">Years of Experience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">300+</span>
+          <span class="stat-label">Clients Served</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Projects Delivered</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-svg-wrap">
+        <svg viewBox="0 0 520 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Glow circles -->
+          <circle cx="260" cy="240" r="200" fill="rgba(0,212,255,0.04)"/>
+          <circle cx="260" cy="240" r="150" fill="rgba(0,212,255,0.06)"/>
+
+          <!-- Orbit rings -->
+          <circle cx="260" cy="240" r="195" stroke="rgba(0,212,255,0.12)" stroke-width="1" stroke-dasharray="6 8"/>
+          <circle cx="260" cy="240" r="145" stroke="rgba(0,212,255,0.1)" stroke-width="1" stroke-dasharray="4 10"/>
+          <circle cx="260" cy="240" r="95" stroke="rgba(0,212,255,0.15)" stroke-width="1"/>
+
+          <!-- Central hexagon -->
+          <polygon points="260,195 302,217 302,263 260,285 218,263 218,217" fill="rgba(0,212,255,0.15)" stroke="#00d4ff" stroke-width="1.5"/>
+          <polygon points="260,208 291,223 291,257 260,272 229,257 229,223" fill="rgba(0,212,255,0.25)" stroke="#00d4ff" stroke-width="1"/>
+          <!-- BBS text inside -->
+          <text x="260" y="247" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="22" fill="#00d4ff">BBS</text>
+
+          <!-- Nodes on inner orbit -->
+          <circle cx="260" cy="145" r="10" fill="#00d4ff" opacity="0.9"/>
+          <circle cx="342" cy="287" r="10" fill="#00d4ff" opacity="0.9"/>
+          <circle cx="178" cy="287" r="10" fill="#00d4ff" opacity="0.9"/>
+
+          <!-- Connection lines from hexagon to orbit nodes -->
+          <line x1="260" y1="195" x2="260" y2="155" stroke="#00d4ff" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+          <line x1="302" y1="263" x2="335" y2="280" stroke="#00d4ff" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+          <line x1="218" y1="263" x2="185" y2="280" stroke="#00d4ff" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+
+          <!-- Outer orbit nodes -->
+          <circle cx="260" cy="45" r="8" fill="rgba(0,212,255,0.6)" stroke="#00d4ff" stroke-width="1.5"/>
+          <circle cx="450" cy="348" r="8" fill="rgba(0,212,255,0.6)" stroke="#00d4ff" stroke-width="1.5"/>
+          <circle cx="70" cy="348" r="8" fill="rgba(0,212,255,0.6)" stroke="#00d4ff" stroke-width="1.5"/>
+          <circle cx="450" cy="132" r="7" fill="rgba(0,212,255,0.4)" stroke="#00d4ff" stroke-width="1"/>
+          <circle cx="70" cy="132" r="7" fill="rgba(0,212,255,0.4)" stroke="#00d4ff" stroke-width="1"/>
+          <circle cx="350" cy="430" r="7" fill="rgba(0,212,255,0.4)" stroke="#00d4ff" stroke-width="1"/>
+          <circle cx="170" cy="430" r="7" fill="rgba(0,212,255,0.4)" stroke="#00d4ff" stroke-width="1"/>
+
+          <!-- Connector lines outer -->
+          <line x1="260" y1="45" x2="260" y2="145" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+          <line x1="450" y1="348" x2="342" y2="287" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+          <line x1="70" y1="348" x2="178" y2="287" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+          <line x1="450" y1="132" x2="342" y2="217" stroke="rgba(0,212,255,0.2)" stroke-width="1" stroke-dasharray="4 5"/>
+          <line x1="70" y1="132" x2="178" y2="217" stroke="rgba(0,212,255,0.2)" stroke-width="1" stroke-dasharray="4 5"/>
+          <line x1="350" y1="430" x2="342" y2="287" stroke="rgba(0,212,255,0.2)" stroke-width="1" stroke-dasharray="4 5"/>
+          <line x1="170" y1="430" x2="178" y2="287" stroke="rgba(0,212,255,0.2)" stroke-width="1" stroke-dasharray="4 5"/>
+
+          <!-- Label chips -->
+          <rect x="200" y="30" width="120" height="28" rx="14" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.35)" stroke-width="1"/>
+          <text x="260" y="49" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#00d4ff">Web Development</text>
+
+          <rect x="378" y="114" width="100" height="28" rx="14" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.35)" stroke-width="1"/>
+          <text x="428" y="133" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#00d4ff">SEO / SEM</text>
+
+          <rect x="42" y="114" width="80" height="28" rx="14" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.35)" stroke-width="1"/>
+          <text x="82" y="133" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#00d4ff">Branding</text>
+
+          <rect x="384" y="356" width="90" height="28" rx="14" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.35)" stroke-width="1"/>
+          <text x="429" y="375" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#00d4ff">E-Commerce</text>
+
+          <rect x="30" y="356" width="76" height="28" rx="14" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.35)" stroke-width="1"/>
+          <text x="68" y="375" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#00d4ff">Bulk SMS</text>
+
+          <!-- Animated dot on ring -->
+          <circle r="5" fill="#00d4ff" opacity="0.9">
+            <animateMotion dur="8s" repeatCount="indefinite">
+              <mpath href="#outerPath"/>
+            </animateMotion>
+          </circle>
+          <path id="outerPath" d="M260,45 A195,195 0 1,1 259.9,45" fill="none"/>
+
+          <circle r="4" fill="#00d4ff" opacity="0.6">
+            <animateMotion dur="12s" repeatCount="indefinite" keyTimes="0;1" keyPoints="0.5;1.5">
+              <mpath href="#innerPath"/>
+            </animateMotion>
+          </circle>
+          <path id="innerPath" d="M260,95 A145,145 0 1,0 259.9,95" fill="none"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <span class="section-tag">About Us</span>
+        <div class="divider-line"></div>
+        <h2 class="section-title">Nearly a Decade of Digital Excellence in Dharmapuri</h2>
+        <p style="font-size:1rem;font-weight:300;line-height:1.8;color:var(--white-dim);margin-bottom:1.5rem;">
+          Branding Business Solutions is Dharmapuri's most trusted digital transformation agency. Established nearly a decade ago, we've partnered with local SMEs and national enterprises alike — delivering measurable growth through strategic digital innovation.
+        </p>
+        <p style="font-size:1rem;font-weight:300;line-height:1.8;color:var(--white-dim);margin-bottom:2rem;">
+          We believe in a <strong style="color:var(--white);font-weight:500;">customer-first philosophy</strong>. Every strategy, every campaign, every website we craft is purpose-built around your unique business goals. We combine deep local market knowledge with cutting-edge tools to give your brand an unfair advantage.
+        </p>
+        <a href="#contact" class="btn-primary" style="display:inline-block;">Work With Us</a>
+      </div>
+      <div class="about-visual">
+        <div class="about-feature fade-up">
+          <div class="about-icon">🎯</div>
+          <div class="about-feature-text">
+            <h4>Customer-First Approach</h4>
+            <p>Your business goals drive every decision we make. We listen, strategize, and deliver results.</p>
+          </div>
+        </div>
+        <div class="about-feature fade-up">
+          <div class="about-icon">📈</div>
+          <div class="about-feature-text">
+            <h4>Result-Driven Strategies</h4>
+            <p>Every campaign is measured, optimised, and built to deliver tangible ROI for your business.</p>
+          </div>
+        </div>
+        <div class="about-feature fade-up">
+          <div class="about-icon">🏆</div>
+          <div class="about-feature-text">
+            <h4>Local Expertise, National Reach</h4>
+            <p>Deep roots in Tamil Nadu with proven success scaling brands across India.</p>
+          </div>
+        </div>
+        <div class="about-feature fade-up">
+          <div class="about-icon">⚡</div>
+          <div class="about-feature-text">
+            <h4>Cutting-Edge Technology</h4>
+            <p>We use modern tools and platforms — from AI-powered marketing to responsive web frameworks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <span class="section-tag">What We Do</span>
+      <div class="divider-line" style="margin:0 auto 2rem;"></div>
+      <h2 class="section-title">Services Built to Drive Growth</h2>
+      <p class="section-sub">A full suite of digital solutions under one roof — designed to attract, engage, and convert your target audience.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">🖥️</div>
+        <h3>Website Design & Development</h3>
+        <p>Custom, fully responsive websites engineered for speed, beauty, and conversions. From landing pages to enterprise portals — we build digital experiences that impress and perform.</p>
+        <span class="service-tag">Custom & Responsive UI/UX</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🛒</div>
+        <h3>E-Commerce Solutions</h3>
+        <p>Complete online store setups featuring secure payment gateways, seamless product management, and mobile-optimised shopping experiences that turn browsers into buyers.</p>
+        <span class="service-tag">Secure & Scalable Stores</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📊</div>
+        <h3>Digital Marketing & SEO</h3>
+        <p>Data-driven campaigns spanning Social Media Marketing, Google Ads, SEO and Lead Generation — crafted to maximise your brand's visibility and consistently fill your sales pipeline.</p>
+        <span class="service-tag">Brand Visibility & Leads</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">💬</div>
+        <h3>Bulk SMS & WhatsApp Marketing</h3>
+        <p>Automated promotional and transactional messaging at scale. Reach your customers instantly via SMS and WhatsApp — the channels with the highest open rates in the industry.</p>
+        <span class="service-tag">High-Reach Messaging</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">✉️</div>
+        <h3>Email Marketing & Content Writing</h3>
+        <p>Targeted email campaigns paired with SEO-optimised, conversion-focused copywriting. Build trust, nurture leads, and establish your brand as the authority in your industry.</p>
+        <span class="service-tag">Content That Converts</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <span class="section-tag">Why Choose Us</span>
+    <div class="divider-line"></div>
+    <h2 class="section-title">Numbers That Speak for Themselves</h2>
+    <div class="why-grid">
+      <div class="why-item fade-up">
+        <div class="why-num">9+</div>
+        <p>Years delivering digital success for businesses across Tamil Nadu and India</p>
+      </div>
+      <div class="why-item fade-up">
+        <div class="why-num">300+</div>
+        <p>Clients from startups to established enterprises trust us with their brand</p>
+      </div>
+      <div class="why-item fade-up">
+        <div class="why-num">500+</div>
+        <p>Projects completed — websites, campaigns, and digital strategies</p>
+      </div>
+      <div class="why-item fade-up">
+        <div class="why-num">98%</div>
+        <p>Client retention rate — a testament to our quality and long-term partnerships</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <span class="section-tag">Get In Touch</span>
+    <div class="divider-line"></div>
+    <h2 class="section-title">Let's Start Your Digital Journey</h2>
+    <p class="section-sub" style="margin-bottom:3rem;">Ready to grow? Fill in the form and our team will reach out within 24 hours with a custom strategy for your business.</p>
+    <div class="contact-grid">
+      <!-- FORM -->
+      <div class="contact-form">
+        <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.2rem;margin-bottom:1.5rem;">Send Us a Message</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group">
+              <label for="service">Service Requested</label>
+              <select id="service">
+                <option value="" disabled selected>Select a service</option>
+                <option>Website Design & Development</option>
+                <option>E-Commerce Solutions</option>
+                <option>Digital Marketing & SEO</option>
+                <option>Bulk SMS & WhatsApp Marketing</option>
+                <option>Email Marketing & Content Writing</option>
+                <option>Other / General Enquiry</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" placeholder="Tell us about your project or requirements…"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message →</button>
+        </form>
+      </div>
+
+      <!-- INFO -->
+      <div class="contact-info">
+        <div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:1.5rem;">Contact Information</h3>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div class="contact-detail-text">
+              <h4>Our Office</h4>
+              <p>No.6, Nandhi Nagar,<br>Dharmapuri - Pennagaram Main Rd,<br>Dharmapuri, Tamil Nadu 636701</p>
+            </div>
+          </div>
+          <div class="contact-detail" style="margin-top:1.2rem;">
+            <div class="contact-detail-icon">📞</div>
+            <div class="contact-detail-text">
+              <h4>Phone</h4>
+              <a href="tel:+916381391105">+91 63813 91105</a>
+            </div>
+          </div>
+          <div class="contact-detail" style="margin-top:1.2rem;">
+            <div class="contact-detail-icon">🕒</div>
+            <div class="contact-detail-text">
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 9:00 AM – 6:30 PM</p>
+            </div>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.087635!2d78.1582!3d12.1276!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babf1b9ff85d955%3A0x6e2b2a0cb2ab6e31!2sDharmapuri%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Branding Business Solutions Location – Dharmapuri, Tamil Nadu">
+          </iframe>
+        </div>
+        <div style="background:var(--navy-mid);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;">
+          <p style="font-size:0.85rem;color:var(--cyan);font-weight:600;margin-bottom:0.5rem;">⚡ Quick Response Guarantee</p>
+          <p style="font-size:0.85rem;color:var(--white-dim);line-height:1.65;">We respond to every enquiry within 24 hours. For urgent requirements, call us directly at <a href="tel:+916381391105" style="color:var(--cyan);text-decoration:none;">+91 63813 91105</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">Branding Business Solutions<span>.</span></a>
+        <p>Dharmapuri's trusted digital transformation and marketing agency. Nearly a decade of helping local and national businesses grow with purpose-built digital strategies.</p>
+        <div class="social-icons" style="margin-top:1.25rem;">
+          <a href="#" class="social-icon" aria-label="Facebook">f</a>
+          <a href="#" class="social-icon" aria-label="Instagram">in</a>
+          <a href="#" class="social-icon" aria-label="Twitter/X">𝕏</a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">Li</a>
+          <a href="#" class="social-icon" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">E-Commerce</a></li>
+          <li><a href="#services">Digital Marketing</a></li>
+          <li><a href="#services">Bulk SMS & WhatsApp</a></li>
+          <li><a href="#services">Email & Content</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Branding Business Solutions. All rights reserved. Dharmapuri, Tamil Nadu.</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#hero" style="font-size:0.8rem;color:var(--white-dim);text-decoration:none;">Home</a>
+        <a href="#services" style="font-size:0.8rem;color:var(--white-dim);text-decoration:none;">Services</a>
+        <a href="#contact" style="font-size:0.8rem;color:var(--white-dim);text-decoration:none;">Contact</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Intersection observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#00c896';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Navbar scroll shrink
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.padding = '0.7rem 6%';
+    } else {
+      nav.style.padding = '1.1rem 6%';
+    }
+  });
+</script>
+</body>
+</html>
